@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Chatbot{% endblock %}
+{% block content %}
+<div class="chat-container">
+    <h2>ItshireletseBot</h2>
+    <div class="chat-box" id="chat-box"></div>
+    <div class="input-area">
+        <input type="text" id="user-input" placeholder="Ask a question..." />
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+    let userMessageCount = 0;
+
+    async function sendMessage() {
+        const input = document.getElementById("user-input");
+        const message = input.value.trim();
+        if (!message) return;
+
+        const chatBox = document.getElementById("chat-box");
+
+        // Display user message
+        chatBox.innerHTML += `<div class="message user">👤 ${message}</div>`;
+        input.value = "";
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        userMessageCount++;
+
+        // Show typing bubble
+        const typingBubble = showTypingBubble();
+
+        try {
+            const res = await fetch("/chat_api", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message })
+            });
+
+            const data = await res.json();
+
+            // Remove typing animation and show bot response
+            removeTypingBubble(typingBubble);
+            chatBox.innerHTML += `<div class="message bot">🤖 ${data.response}</div>`;
+
+            // After every 3 questions, prompt rating
+            if (userMessageCount % 3 === 0) {
+                showRatingPrompt(chatBox);
+            }
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+        } catch (error) {
+            removeTypingBubble(typingBubble);
+            chatBox.innerHTML += `<div class="message bot">🤖 Sorry, something went wrong.</div>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    }
+
+    function showTypingBubble() {
+        const chatBox = document.getElementById("chat-box");
+        const bubble = document.createElement("div");
+        bubble.className = "message typing-bubble bot";
+        bubble.innerHTML = `
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        `;
+        chatBox.appendChild(bubble);
+        chatBox.scrollTop = chatBox.scrollHeight;
+        return bubble;
+    }
+
+    function removeTypingBubble(bubble) {
+        if (bubble && bubble.parentNode) {
+            bubble.parentNode.removeChild(bubble);
+        }
+    }
+
+    function showRatingPrompt(chatBox) {
+        const prompt = document.createElement("div");
+        prompt.className = "rating-prompt";
+        prompt.innerHTML = `
+            <p>How was my service?</p>
+            <div class="emoji-buttons">
+                <button onclick="submitRating('good')">👍</button>
+                <button onclick="submitRating('bad')">👎</button>
+            </div>
+            <textarea placeholder="Optional: tell us more..." id="feedback-text" rows="2"></textarea>
+            <button onclick="submitFeedback()">Submit Feedback</button>
+        `;
+        chatBox.appendChild(prompt);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function submitRating(value) {
+        alert("Thanks for your feedback: " + (value === "good" ? "👍" : "👎"));
+    }
+
+    function submitFeedback() {
+        const feedback = document.getElementById("feedback-text").value.trim();
+        if (feedback) {
+            alert("Thanks for your additional feedback!");
+        } else {
+            alert("Thanks!");
+        }
+        document.querySelector(".rating-prompt").remove();
+    }
+</script>
+{% endblock %}

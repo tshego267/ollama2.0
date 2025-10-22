@@ -1,0 +1,286 @@
+:root {
+  --primary-teal: #000099;
+  --accent-orange: #ff4e02;
+  --text-color: #333;
+  --background: #f4f4f4;
+  --white: #ffffff;
+  --border-radius: 10px;
+  --transition: 0.3s ease;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--background);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+}
+
+nav {
+  background-color: var(--primary-teal);
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+}
+
+nav a:hover {
+  background-color: var(--accent-orange);
+}
+
+h1 {
+  color: var(--primary-teal);
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  background-color: var(--white);
+  padding: 30px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+button {
+  background-color: var(--accent-orange);
+  color: var(--white);
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #e04300;
+}
+
+input[type="text"], input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  margin: 12px 0;
+  border: 1px solid #ccc;
+  border-radius: var(--border-radius);
+  box-sizing: border-box;
+}
+
+#responseBox {
+  margin-top: 20px;
+  background-color: #f0f0f0;
+  padding: 15px;
+  border-radius: var(--border-radius);
+}
+
+/* --- Chat Interface Styles --- */
+
+.chat-container {
+  background: var(--white);
+  border: 2px solid var(--primary-teal);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  width: 100%;
+  max-width: 600px;
+  margin: 40px auto;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-container h2 {
+  text-align: center;
+  color: var(--primary-teal);
+  margin-bottom: 15px;
+}
+
+.chat-box {
+  height: 350px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  padding: 15px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  font-family: 'Segoe UI', sans-serif;
+  word-wrap: break-word;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Base message styling */
+.message {
+  max-width: 60%;
+  padding: 12px 16px;
+  border-radius: 16px; /* var(--border-radius); */
+  position: relative;
+  font-size: 16px;
+  line-height: 1;
+  word-wrap: break-word;
+  display: inline-block;
+}
+
+/* User messages aligned right, teal bubble */
+.user {
+  background-color: var(--primary-teal);
+  align-self: flex-end;
+  color: white;
+  border-radius: 20px 20px 4px 20px;
+  padding: 14px 18px;
+  margin: 5px 0;
+}
+
+/* Bot messages aligned left, orange bubble */
+.bot {
+  background-color: var(--accent-orange);
+  align-self: flex-start;
+  color: black;
+  border-radius: 20px 20px 20px 4px;
+  padding: 14px 18px;
+  margin: 5px 0;
+}
+
+/* Remove tails or modernize them */
+.user::after,
+.bot::after {
+  display: none;
+}
+
+/* Typing bubble container */
+.typing-bubble {
+  background-color: var(--accent-orange);
+  align-self: flex-start;
+  border-radius: 20px;
+  padding: 10px 16px;
+  width: fit-content;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 5px 0;
+}
+
+/* Animated dots */
+.typing-bubble .dot {
+  width: 8px;
+  height: 8px;
+  background-color: black;
+  border-radius: 50%;
+  animation: typing 1.4s infinite ease-in-out;
+}
+
+/* Animation delays for bounce effect */
+.typing-bubble .dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-bubble .dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Keyframes for dot animation */
+@keyframes typing {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.rating-prompt {
+  background-color: #eef9f1;
+  border-left: 6px solid var(--primary-teal);
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: var(--border-radius);
+  font-size: 16px;
+}
+
+.rating-prompt p {
+  margin: 0 0 10px 0;
+  font-weight: bold;
+}
+
+.emoji-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.emoji-buttons button {
+  font-size: 24px;
+  padding: 5px 15px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.emoji-buttons button:hover {
+  transform: scale(1.1);
+}
+
+.rating-prompt textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--border-radius);
+  border: 1px solid #ccc;
+  resize: none;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+
+.rating-prompt button:last-child {
+  background-color: var(--accent-orange);
+  color: var(--white);
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.rating-prompt button:last-child:hover {
+  background-color: #009999;
+}
+
+
+/* Input area for typing message */
+.input-area {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.input-area input {
+  flex-grow: 1;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: var(--border-radius);
+  box-sizing: border-box;
+}
+
+.input-area button {
+  background-color: var(--accent-orange);
+  color: var(--white);
+  border: none;
+  padding: 12px 25px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 16px;
+}
+
+.input-area button:hover {
+  background-color: #e04300;
+}

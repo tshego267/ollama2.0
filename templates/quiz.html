@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}Cyber Security Quiz{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="text-center mb-5">
+    <h1 class="fw-bold text-primary">🧩 Cyber Security Awareness Quiz</h1>
+    <p class="lead text-muted">Test your knowledge about online safety, scams, and cyber hygiene!</p>
+    <img src="https://cdn-icons-png.flaticon.com/512/3022/3022810.png" alt="Quiz Icon" width="120">
+  </div>
+
+  <div class="card shadow-lg border-0 p-4" id="quiz-container">
+    <div id="question-section" class="text-center">
+      <h4 id="question-text" class="mb-4"></h4>
+
+      <div id="options" class="d-grid gap-3 col-md-6 mx-auto"></div>
+
+      <div id="feedback" class="mt-3 fw-bold"></div>
+
+      <button id="next-btn" class="btn btn-primary mt-4 d-none">Next Question</button>
+    </div>
+
+    <div id="result-section" class="text-center d-none">
+      <h3 class="text-success">🎉 Quiz Completed!</h3>
+      <p id="score-text"></p>
+      <button class="btn btn-secondary mt-3" onclick="restartQuiz()">Play Again</button>
+    </div>
+  </div>
+</div>
+
+<!-- Quiz Script -->
+<script>
+  const questions = [
+    {
+      question: "Which of the following is a common sign of a phishing email?",
+      options: [
+        "Email from a friend you know",
+        "Contains urgent requests and suspicious links",
+        "Comes from a trusted company domain",
+        "Has no spelling mistakes"
+      ],
+      answer: 1
+    },
+    {
+      question: "What should you do if you receive an SMS offering 'Free Data' from an unknown number?",
+      options: [
+        "Click the link to claim it",
+        "Reply with your details",
+        "Ignore or delete it",
+        "Forward it to friends"
+      ],
+      answer: 2
+    },
+    {
+      question: "What is the best way to protect your online accounts?",
+      options: [
+        "Use the same password for all accounts",
+        "Share your password with a trusted friend",
+        "Use strong and unique passwords with 2FA",
+        "Write passwords on a sticky note"
+      ],
+      answer: 2
+    },
+    {
+      question: "If you suspect a cyberattack, who should you contact in Botswana?",
+      options: [
+        "BOCRA Cybersecurity Unit",
+        "A random website",
+        "Social media pages",
+        "None of the above"
+      ],
+      answer: 0
+    },
+    {
+      question: "Which of the following is NOT a type of cyberattack?",
+      options: [
+        "Phishing",
+        "Ransomware",
+        "Smishing",
+        "Rainmaking"
+      ],
+      answer: 3
+    }
+  ];
+
+  let currentQuestion = 0;
+  let score = 0;
+
+  const questionText = document.getElementById("question-text");
+  const optionsContainer = document.getElementById("options");
+  const feedback = document.getElementById("feedback");
+  const nextBtn = document.getElementById("next-btn");
+  const resultSection = document.getElementById("result-section");
+  const scoreText = document.getElementById("score-text");
+
+  function showQuestion() {
+    const q = questions[currentQuestion];
+    questionText.textContent = `${currentQuestion + 1}. ${q.question}`;
+    optionsContainer.innerHTML = "";
+    feedback.textContent = "";
+
+    q.options.forEach((option, index) => {
+      const btn = document.createElement("button");
+      btn.classList.add("btn", "btn-outline-primary", "p-2");
+      btn.textContent = option;
+      btn.onclick = () => checkAnswer(index);
+      optionsContainer.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(selected) {
+    const correct = questions[currentQuestion].answer;
+    const allButtons = optionsContainer.querySelectorAll("button");
+
+    allButtons.forEach((btn, index) => {
+      btn.disabled = true;
+      if (index === correct) {
+        btn.classList.replace("btn-outline-primary", "btn-success");
+      } else if (index === selected && index !== correct) {
+        btn.classList.replace("btn-outline-primary", "btn-danger");
+      }
+    });
+
+    if (selected === correct) {
+      feedback.textContent = "✅ Correct!";
+      score++;
+    } else {
+      feedback.textContent = "❌ Wrong! Be more alert next time.";
+    }
+
+    nextBtn.classList.remove("d-none");
+  }
+
+  nextBtn.addEventListener("click", () => {
+    currentQuestion++;
+    if (currentQuestion < questions.length) {
+      showQuestion();
+      nextBtn.classList.add("d-none");
+    } else {
+      showResults();
+    }
+  });
+
+  function showResults() {
+    document.getElementById("question-section").classList.add("d-none");
+    resultSection.classList.remove("d-none");
+    scoreText.textContent = `You scored ${score} out of ${questions.length}!`;
+  }
+
+  function restartQuiz() {
+    currentQuestion = 0;
+    score = 0;
+    resultSection.classList.add("d-none");
+    document.getElementById("question-section").classList.remove("d-none");
+    showQuestion();
+    nextBtn.classList.add("d-none");
+  }
+
+  // Initialize quiz
+  showQuestion();
+</script>
+{% endblock %}

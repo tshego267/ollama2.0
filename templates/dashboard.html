@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}Cyber Security Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <!-- Page Header -->
+  <div class="text-center mb-5">
+    <h1 class="fw-bold text-primary">Cyber Security Awareness Dashboard</h1>
+    <p class="lead text-muted">Track and understand cyber threats affecting Botswana’s digital space.</p>
+  </div>
+
+  <!-- Quick Stats Cards -->
+  <div class="row text-center mb-4">
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <h5 class="card-title text-secondary">Phishing Attacks</h5>
+          <h2 class="text-danger">40%</h2>
+          <p>Most common form of cyberattack reported in 2025.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <h5 class="card-title text-secondary">Smishing Scams</h5>
+          <h2 class="text-warning">25%</h2>
+          <p>SMS-based scams targeting mobile users.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <h5 class="card-title text-secondary">Ransomware</h5>
+          <h2 class="text-info">15%</h2>
+          <p>Increasing trend in small businesses & schools.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <h5 class="card-title text-secondary">Social Engineering</h5>
+          <h2 class="text-success">20%</h2>
+          <p>Human-focused manipulation attacks.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="row my-5">
+    <div class="col-md-6 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="text-center mb-3">Cyber Attack Distribution</h5>
+          <canvas id="attackPieChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="text-center mb-3">Reported Incidents (Monthly)</h5>
+          <canvas id="incidentLineChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Awareness Impact Bar Chart -->
+  <div class="row my-5">
+    <div class="col-md-12">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="text-center mb-3">Awareness Campaign Impact</h5>
+          <canvas id="awarenessBarChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tips and Actions -->
+  <section class="my-5 text-center">
+    <h3 class="text-primary mb-3">Stay Safe & Report Suspicious Activities</h3>
+    <p>Cyber threats evolve daily — keep your knowledge up-to-date and share awareness with others.</p>
+    <a href="/report" class="btn btn-danger btn-lg mt-2">Report a Cybercrime</a>
+  </section>
+
+  <!-- Data Sources -->
+  <section class="my-5 p-4 bg-light rounded">
+    <h4 class="text-secondary mb-3 text-center">📚 Data Sources</h4>
+    <ul class="list-unstyled text-center">
+      <li>📊 <strong>BOCRA (Botswana Communications Regulatory Authority)</strong> — Cybersecurity Statistics 2024</li>
+      <li>🌍 <strong>Interpol Africa Cyber Threat Assessment (2024)</strong></li>
+      <li>🏛️ <strong>SmartBots Initiative Reports</strong> — Ministry of Communications, Knowledge & Technology</li>
+      <li>🏦 <strong>Local Banks & Telecoms</strong> — Fraud and scam reports (Absa, FNBB, Mascom, BTC)</li>
+      <li>🔍 <strong>Simulated Dataset</strong> — Used for demonstration purposes within ItshireletseBot prototype</li>
+    </ul>
+    <p class="text-center text-muted small mt-2">
+      Note: Data visualized on this dashboard is based on publicly available reports and simulated estimates for educational awareness purposes.
+    </p>
+  </section>
+</div>
+
+<!-- Chart.js Script -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Pie Chart - Attack Types
+  const attackPieChart = new Chart(document.getElementById('attackPieChart'), {
+    type: 'pie',
+    data: {
+      labels: ['Phishing', 'Smishing', 'Ransomware', 'Social Engineering'],
+      datasets: [{
+        data: [40, 25, 15, 20],
+        backgroundColor: ['#dc3545', '#ffc107', '#0dcaf0', '#198754']
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+
+  // Line Chart - Reported Incidents
+  const incidentLineChart = new Chart(document.getElementById('incidentLineChart'), {
+    type: 'line',
+    data: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'],
+      datasets: [{
+        label: 'Reported Incidents',
+        data: [30, 45, 50, 70, 90, 100, 120, 140, 160],
+        fill: true,
+        borderColor: '#0d6efd',
+        tension: 0.3,
+        backgroundColor: 'rgba(13,110,253,0.1)'
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: { beginAtZero: true }
+      }
+    }
+  });
+
+  // Bar Chart - Awareness Impact
+  const awarenessBarChart = new Chart(document.getElementById('awarenessBarChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Schools', 'Businesses', 'Government', 'Rural Communities'],
+      datasets: [{
+        label: 'People Reached',
+        data: [3000, 2500, 1800, 1200],
+        backgroundColor: ['#0dcaf0', '#198754', '#ffc107', '#dc3545']
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: { beginAtZero: true }
+      }
+    }
+  });
+</script>
+{% endblock %}

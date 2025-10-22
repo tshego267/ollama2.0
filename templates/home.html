@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="container mt-5">
+  <!-- Hero Section -->
+  <div class="text-center mb-5">
+    <h1 class="display-5 fw-bold text-primary">Welcome to ItshireletseBot</h1>
+    <p class="lead text-muted">Empowering Batswana to stay safe online — Learn, Protect & Report Cyber Threats.</p>
+    <img src="https://cdn-icons-png.flaticon.com/512/3076/3076407.png" alt="Cybersecurity Shield" width="200">
+  </div>
+
+  <!-- Facts Section -->
+  <section class="my-5">
+    <h2 class="text-success mb-4 text-center">🔒 Did You Know?</h2>
+    <div class="row text-center">
+      <div class="col-md-4">
+        <h3>70%</h3>
+        <p>of Batswana access the internet mainly through mobile phones — making mobile scams a top target.</p>
+      </div>
+      <div class="col-md-4">
+        <h3>90%</h3>
+        <p>of cyber attacks begin with phishing emails or messages that trick users into revealing information.</p>
+      </div>
+      <div class="col-md-4">
+        <h3>24/7</h3>
+        <p>Cyber threats are always evolving — awareness is your first line of defense.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Common Cyber Attacks -->
+  <section class="my-5">
+    <h2 class="text-primary mb-4 text-center">💻 Common Types of Cyber Attacks</h2>
+    <div class="row">
+      <div class="col-md-6">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><strong>Phishing:</strong> Fraudulent emails or messages that trick users into revealing credentials.</li>
+          <li class="list-group-item"><strong>Smishing:</strong> Fake SMS promising rewards or links to malicious sites.</li>
+          <li class="list-group-item"><strong>Vishing:</strong> Scam phone calls pretending to be banks or service providers.</li>
+          <li class="list-group-item"><strong>Ransomware:</strong> Malware that locks your files and demands payment.</li>
+          <li class="list-group-item"><strong>Social Engineering:</strong> Manipulating people to share confidential data.</li>
+        </ul>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="https://cdn-icons-png.flaticon.com/512/1006/1006771.png" alt="Cyber Attack Diagram" class="img-fluid rounded shadow">
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Spot a Scam -->
+  <section class="my-5 bg-light p-4 rounded">
+    <h2 class="text-danger mb-4 text-center">🚨 How to Spot a Cyber Scam</h2>
+    <div class="row">
+      <div class="col-md-6">
+        <ul>
+          <li>Messages with urgent language (“Your account will be closed!”)</li>
+          <li>Unknown links or attachments</li>
+          <li>Spelling or grammar mistakes in messages</li>
+          <li>Requests for personal or financial details</li>
+          <li>Unverified numbers or email addresses</li>
+        </ul>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="https://cdn-icons-png.flaticon.com/512/2311/2311990.png" alt="Spot Scam Diagram" width="250">
+      </div>
+    </div>
+  </section>
+
+  <!-- Protection Tips -->
+  <section class="my-5">
+    <h2 class="text-success mb-4 text-center">🛡️ Protect Yourself Online</h2>
+    <div class="row">
+      <div class="col-md-6">
+        <ul>
+          <li>Use strong, unique passwords for each account.</li>
+          <li>Enable two-factor authentication (2FA).</li>
+          <li>Update your devices and software regularly.</li>
+          <li>Never share personal details via unknown links.</li>
+          <li>Use antivirus and firewall protection.</li>
+        </ul>
+      </div>
+      <div class="col-md-6 text-center">
+        <img src="https://cdn-icons-png.flaticon.com/512/3063/3063726.png" alt="Protection Diagram" class="img-fluid rounded shadow">
+      </div>
+    </div>
+  </section>
+
+  <!-- Reporting Section -->
+  <section class="my-5 text-center">
+    <h2 class="text-primary mb-3">📞 Report a Cybercrime</h2>
+    <p>If you suspect a cyberattack or online scam, report it immediately to:</p>
+    <ul class="list-unstyled">
+      <li><strong>BOCRA Cybersecurity Unit:</strong> <a href="mailto:incident@bocra.org.bw">incident@bocra.org.bw</a></li>
+      <li><strong>Local Police Cybercrime Division</strong></li>
+      <li><strong>Bank Hotlines:</strong> For banking-related scams, contact your bank directly.</li>
+    </ul>
+    <a href="/report" class="btn btn-danger btn-lg mt-3">Report Now</a>
+  </section>
+</div>
+{% endblock %}
